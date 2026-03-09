@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+@layer base {
+  body {
+    @apply bg-[#0f1115] text-white antialiased;
+  }
+}
+
+@layer components {
+  .luxury-card {
+    @apply bg-[#1a1d23] border border-yellow-600/20 shadow-2xl rounded-[2rem] p-8 backdrop-blur-md;
+  }
+
+  .gold-input {
+    @apply w-full bg-[#252932] border border-gray-700 rounded-xl px-4 py-3 text-white 
+           focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 outline-none transition-all;
+  }
+
+  .btn-gold {
+    @apply w-full bg-gradient-to-r from-[#b8860b] via-[#d4a017] to-[#b8860b] 
+           text-black font-bold py-4 rounded-xl shadow-lg transform transition 
+           hover:scale-[1.02] active:scale-[0.98] hover:shadow-yellow-500/20;
+  }
+}
+
