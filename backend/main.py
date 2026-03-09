@@ -13,7 +13,7 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # အစမ်းစမ်းသပ်စဉ်မှာ အကုန်ခွင့်ပြုထားတာပါ
+    allow_origins=["*"], 
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -40,7 +40,7 @@ async def send_to_zapier(data: dict):
 @app.post("/generate-all")
 async def generate_platform_data(info: BusinessData, background_tasks: BackgroundTasks):
     try:
-        # ၁။ Groq API ခေါ်ခြင်း (Prompt ကို JSON format ပါအောင် ပြင်ထားသည်)
+        # ၁။ Groq API 
         completion = client.chat.completions.create(
             model="llama-3.3-70b-versatile",
             messages=[
@@ -58,7 +58,7 @@ async def generate_platform_data(info: BusinessData, background_tasks: Backgroun
 
         ai_response = completion.choices[0].message.content
         
-        # ၂။ AI Response ကို Parse လုပ်ခြင်း
+        # ၂။ AI Response 
         import json
         try:
             ai_data = json.loads(ai_response)
@@ -66,7 +66,7 @@ async def generate_platform_data(info: BusinessData, background_tasks: Backgroun
             print(f"JSON Parse Error: {ai_response}")
             raise HTTPException(status_code=500, detail="AI returned invalid JSON")
 
-        # ၃။ Zapier Payload ပြင်ဆင်ခြင်း
+        # ၃။ Zapier Payload 
         final_payload = {
             "strategy_summary": ai_data.get("strategy_summary", "No summary generated"),
             "website_title": ai_data.get("website_title", "My Business"),
@@ -76,7 +76,7 @@ async def generate_platform_data(info: BusinessData, background_tasks: Backgroun
             "details": info.details
         }
 
-        # ၄။ Background task အနေနဲ့ Zapier ကို data ပို့မယ်
+        # ၄။ Background task အနေနဲ့ Zapier ကို data ပို့
         background_tasks.add_task(send_to_zapier, final_payload)
         
         return {
@@ -86,7 +86,7 @@ async def generate_platform_data(info: BusinessData, background_tasks: Backgroun
         }
 
     except Exception as e:
-        # Terminal မှာ Error အတိအကျ ကြည့်ရန်
+        # Terminal Error
         print(f"--- ERROR DETAILS ---")
         print(f"Type: {type(e).__name__}")
         print(f"Message: {str(e)}")
